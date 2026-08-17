@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia da Computação, Dados e Decisão | IFMA</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+:root{
+  --bg:#080d18; --panel:#111827; --panel2:#0f172a; --text:#f8fafc; --muted:#9ca3af;
+  --rose:#e11d48; --amber:#f59e0b; --sky:#38bdf8; --green:#22c55e; --purple:#a78bfa; --grid:#334155;
+}
+body { margin:0; background:var(--bg); color:var(--text); font-family: Inter, Segoe UI, Arial, sans-serif; }
+.slide { width:13.333in; height:7.5in; padding:.48in .60in; page-break-after:always; position:relative; overflow:hidden; background:
+  radial-gradient(circle at 8% 12%, rgba(225,29,72,.25), transparent 25%),
+  radial-gradient(circle at 88% 8%, rgba(56,189,248,.22), transparent 26%),
+  linear-gradient(135deg, #050812 0%, #0b1020 50%, #10192f 100%); }
+.slide:after { content:""; position:absolute; left:0; right:0; bottom:0; height:7px; background:linear-gradient(90deg,var(--rose),var(--amber),var(--sky)); }
+.eyebrow { color:var(--amber); text-transform:uppercase; letter-spacing:.11em; font-weight:900; font-size:13px; }
+h1 { margin:0; font-size:56px; line-height:1.02; letter-spacing:-.045em; max-width:10.6in; }
+h2 { margin:0 0 16px 0; font-size:35px; line-height:1.08; letter-spacing:-.025em; }
+h3 { margin:0 0 8px 0; font-size:20px; }
+p { color:var(--muted); font-size:18px; line-height:1.38; margin:0 0 14px 0; }
+.big { font-size:24px; color:var(--text); line-height:1.32; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.grid5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.card { background:rgba(17,24,39,.78); border:1px solid rgba(148,163,184,.18); border-radius:24px; padding:18px; box-shadow:0 18px 42px rgba(0,0,0,.32); }
+.kpi .title { color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.065em; font-weight:900; }
+.kpi .value { font-size:33px; font-weight:950; margin-top:4px; letter-spacing:-.035em; }
+.pill { display:inline-block; padding:5px 10px; border-radius:999px; background:rgba(245,158,11,.16); color:var(--amber); font-weight:900; font-size:12px; margin-right:6px; margin-bottom:8px; }
+.quote { font-size:27px; line-height:1.28; color:var(--text); font-weight:800; border-left:6px solid var(--rose); padding-left:20px; }
+.footer { position:absolute; left:.60in; bottom:.20in; color:#64748b; font-size:11px; }
+.ribbon { position:absolute; top:.48in; right:.60in; color:#fda4af; font-weight:950; letter-spacing:.08em; text-transform:uppercase; font-size:12.5px; }
+.avatar {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #38bdf8;
+  box-shadow: 0 16px 40px rgba(0,0,0,.25);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.flow { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; align-items:center; margin-top:.30in; }
+.node { min-height:.85in; border-radius:20px; padding:13px; background:rgba(15,23,42,.85); border:1px solid rgba(148,163,184,.20); text-align:center; font-weight:900; color:#e2e8f0; display:flex; align-items:center; justify-content:center; }
+.arrow { text-align:center; color:var(--amber); font-size:28px; font-weight:950; }
+ul { margin:0; padding-left:22px; }
+li { color:#e2e8f0; font-size:18px; line-height:1.32; margin-bottom:10px; }
+.small { font-size:15px; color:var(--muted); }
+.num { color:var(--sky); font-size:42px; font-weight:950; line-height:1; }
+.badge { color:#020617; background:var(--sky); border-radius:12px; padding:4px 8px; font-size:12px; font-weight:950; display:inline-block; }
+.timeline { display:grid; grid-template-columns:.6fr 1.4fr; gap:14px; margin-top:8px; }
+.step { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.step .dot { width:36px; height:36px; border-radius:999px; background:linear-gradient(135deg,var(--rose),var(--sky)); display:flex; align-items:center; justify-content:center; font-weight:950; color:#fff; flex:0 0 auto; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="ribbon">CONECT! | IFMA – Campus Santa Inês | 17.08.2026</div>
+  <div style="max-width:10.5in; margin-top:.55in;">
+    <div class="eyebrow">Engenharia da Computação · Dados · Decisão</div>
+    <h1>Da Engenharia da Computação à inteligência para tomada de decisão</h1>
+    <p class="big" style="margin-top:24px; max-width:9.7in;">Como construir sistemas que não apenas funcionam, mas ajudam pessoas, organizações e governos a decidir melhor.</p>
+    <div style="margin-top:34px; display:flex; gap:12px; flex-wrap:wrap;"><span class="pill">Engenharia</span><span class="pill">Dados</span><span class="pill">Modelagem</span><span class="pill">IA aplicada</span><span class="pill">Impacto</span></div>
+  </div>
+  <div style="position:absolute; left:.60in; bottom:.70in;"><p class="big" style="margin:0; font-weight:900;">Dr. Aléssio Tony Almeida</p><p style="margin-top:6px;">Professor da UFPB · Coordenador do LEMA</p><p style="margin-top:6px;">alessio@lema.ufpb.br · lema.ufpb.br</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Ponto de partida</div><h2>O software funciona. Isso é suficiente?</h2>
+  <div class="grid2"><div class="card"><p class="quote">O maior desafio da computação não é escrever código. É construir sistemas que mudam decisões.</p><p>Um sistema pode estar disponível, responder rápido e não gerar valor algum. O teste relevante é outro: <b style="color:#f8fafc">alguém decide melhor depois de usá-lo?</b></p></div>
+  <div class="card"><h3>Três níveis de sucesso</h3><div class="step"><div class="dot">1</div><div><h3>Funciona</h3><p>requisito técnico.</p></div></div><div class="step"><div class="dot">2</div><div><h3>É usado</h3><p>requisito de produto.</p></div></div><div class="step"><div class="dot">3</div><div><h3>Muda decisões</h3><p>requisito de impacto.</p></div></div></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">O desafio real</div><h2>O problema não é a falta de dados</h2>
+  <div class="grid2"><div class="card"><p class="quote">É transformar dados dispersos em prioridade, ação e resultado.</p><p>Organizações convivem com bases fragmentadas, indicadores defasados, sistemas que não conversam e decisões que chegam antes da informação.</p></div>
+  <div class="card"><h3>Quatro gargalos recorrentes</h3><ul><li>dados existem, mas estão em silos;</li><li>qualidade e semântica variam entre sistemas;</li><li>indicadores não chegam no tempo da decisão;</li><li>o projeto termina no dashboard, não no resultado.</li></ul></div></div>
+  <p class="big" style="margin-top:22px;">É aqui que a Engenharia da Computação deixa de ser apenas construção de software e passa a ser <b>infraestrutura para decisão</b>.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Palestrante</div><h2>Minha trajetória: tecnologia → economia → dados → decisão</h2>
+  <div class="grid2" style="grid-template-columns:.78fr 1.62fr; gap:28px;"><div class="card" style="text-align:center;">
+    <div class="avatar">
+      <img src="assets/alessio.jpg" alt="Aléssio Tony Cavalcanti de Almeida">
+    </div>
+    <h3 style="font-size:30px; margin-top:14px;">LEMA · UFPB</h3><p>Projetos aplicados em políticas públicas, ciência de dados, avaliação, sistemas de informação e inteligência para gestão.</p></div>
+  <div class="card"><p class="quote">Com o tempo, percebi que muitos problemas que pareciam de software eram, na verdade, problemas de decisão.</p><div class="grid2" style="gap:16px; margin-top:16px;"><div><p><b style="color:#38bdf8">Preço da Hora / Referência</b><br>dados fiscais → decisão</p><p><b style="color:#38bdf8">ODS-PB / ODS Racial</b><br>indicadores → território</p></div><div><p><b style="color:#38bdf8">Saúde e APS</b><br>registros → planejamento</p><p><b style="color:#38bdf8">Programação Fiscal / SIDTEC / SAEGO</b><br>modelagem → gestão</p></div></div></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Modelo mental</div><h2>Do mundo real ao impacto</h2>
+  <div class="flow"><div class="node">Problema real</div><div class="arrow">→</div><div class="node">Dados</div><div class="arrow">→</div><div class="node">Engenharia</div><div class="arrow">→</div><div class="node">Modelagem</div></div>
+  <div class="flow" style="grid-template-columns:1fr .25fr 1fr .25fr 1fr .25fr 1fr; margin-top:10px;"><div class="node">Sistema</div><div class="arrow">→</div><div class="node">Usuário</div><div class="arrow">→</div><div class="node">Decisão</div><div class="arrow">→</div><div class="node">Resultado</div></div>
+  <div class="card" style="margin-top:26px;"><p class="big" style="margin:0; text-align:center;"><b>Onde está a Engenharia da Computação?</b> Em praticamente toda a cadeia.</p><p style="text-align:center;margin-top:10px;">Arquitetura · bancos · APIs · integração · cloud · segurança · interfaces · algoritmos · IA · observabilidade</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Definição operacional</div><h2>O que significa construir um sistema inteligente?</h2>
+  <div class="grid4" style="margin-top:.35in;"><div class="card kpi"><div class="num">01</div><h3>Diagnosticar</h3><p>Perceber o problema com precisão.</p></div><div class="card kpi"><div class="num">02</div><h3>Priorizar</h3><p>Escolher onde agir primeiro.</p></div><div class="card kpi"><div class="num">03</div><h3>Executar</h3><p>Transformar evidência em ação.</p></div><div class="card kpi"><div class="num">04</div><h3>Aprender</h3><p>Medir resultado e retroalimentar o sistema.</p></div></div>
+  <div class="card" style="margin-top:26px;"><p class="quote" style="margin:0;">Inteligência não é colocar um chatbot no sistema. É aumentar a capacidade de perceber, escolher, agir e aprender.</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Caso 1 · Dados transacionais</div><h2>Uma nota fiscal pode virar uma decisão?</h2>
+  <div class="grid2"><div class="card"><h3>O dado nasce para outra finalidade</h3><p>Uma NF-e registra uma transação. Isoladamente, ela não diz ao cidadão onde comprar melhor nem ao gestor qual preço usar como referência.</p><p class="quote" style="margin-top:20px;">O valor aparece quando engenharia transforma milhões de registros em informação simples no momento da decisão.</p></div>
+  <div class="card"><div class="flow" style="grid-template-columns:1fr .22fr 1fr .22fr 1fr; margin-top:0;"><div class="node">NF-e</div><div class="arrow">→</div><div class="node">Pipeline</div><div class="arrow">→</div><div class="node">Produto</div></div><ul style="margin-top:22px;"><li>padronização e matching de produtos;</li><li>indexação espacial e temporal;</li><li>consultas de alta escala;</li><li>interface que esconde a complexidade.</li></ul></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Preço da Hora · Preço de Referência</div><h2>Engenharia de dados como serviço ao cidadão e ao gestor</h2>
+  <div class="grid3"><div class="card kpi"><div class="title">Paraíba</div><div class="value" style="color:#f59e0b">200 mil+</div><p>usuários do Preço da Hora.</p></div><div class="card kpi"><div class="title">Replicação Bahia</div><div class="value" style="color:#38bdf8">400 mil+</div><p>usuários alcançados.</p></div><div class="card kpi"><div class="title">Mesma matéria-prima</div><div class="value" style="color:#22c55e">NF-e</div><p>do consumo cotidiano à referência para compras públicas.</p></div></div>
+  <div class="card" style="margin-top:24px;"><h3>A lição</h3><p class="big">O aplicativo é a parte visível. O produto real é a arquitetura que torna um dado transacional <b>confiável, pesquisável, atual e acionável</b>.</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Caso 2 · Saúde</div><h2>Para o banco são registros. Para nós, é uma pessoa.</h2>
+  <div class="grid2"><div class="card"><h3>Uma trajetória possível</h3><div class="flow" style="grid-template-columns:1fr .18fr 1fr .18fr 1fr; margin-top:14px;"><div class="node">UBS</div><div class="arrow">→</div><div class="node">UPA</div><div class="arrow">→</div><div class="node">Hospital</div></div><div class="flow" style="grid-template-columns:1fr .18fr 1fr .18fr 1fr; margin-top:10px;"><div class="node">Alta</div><div class="arrow">→</div><div class="node">UBS</div><div class="arrow">→</div><div class="node">Reinternação</div></div></div>
+  <div class="card"><p class="quote">O sistema consegue perceber que esses eventos pertencem à mesma trajetória?</p><ul><li>interoperabilidade e identidade;</li><li>record linkage e qualidade;</li><li>privacidade, segurança e governança;</li><li>integração entre níveis de atenção.</li></ul></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Saúde Inteligente</div><h2>Conectar a trajetória do paciente à rede pode antecipar riscos e salvar vidas</h2>
+  <p class="big">Internações · ambulatório · óbitos · nascimentos · profissionais · estabelecimentos · prontuários eletrônicos · registros administrativos</p>
+  <div class="grid3" style="margin-top:28px;"><div class="card"><h3 style="color:#38bdf8">Antecipar riscos</h3><p>Reincidências, agravamentos, eventos evitáveis e grupos vulneráveis.</p></div><div class="card"><h3 style="color:#f59e0b">Coordenar o cuidado</h3><p>Reconstruir o percurso entre atenção primária, ambulatório e hospital.</p></div><div class="card"><h3 style="color:#22c55e">Priorizar recursos</h3><p>Identificar áreas críticas, gargalos e onde equipes e serviços produzem maior impacto.</p></div></div>
+  <p class="small" style="margin-top:20px;">Aqui, arquitetura, dados, estatística e ML só têm valor quando melhoram planejamento e cuidado.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Caso 3 · Território</div><h2>A média pode esconder o problema</h2>
+  <div class="grid2"><div class="card"><p class="quote">Município: indicador médio = 5,2</p><div class="grid3" style="margin-top:20px;"><div class="card kpi"><div class="value" style="color:#22c55e">7,1</div><p>Escola A</p></div><div class="card kpi"><div class="value" style="color:#f59e0b">6,4</div><p>Escola B</p></div><div class="card kpi"><div class="value" style="color:#e11d48">3,2</div><p>Escola C</p></div></div></div>
+  <div class="card"><h3>ODS-PB · ODS Racial · ODIN</h3><p>Decisões públicas acontecem em territórios e grupos concretos. Granularidade muda a pergunta — e pode mudar completamente a resposta.</p><ul><li>georreferenciamento;</li><li>recortes populacionais;</li><li>visualização e contexto;</li><li>priorização territorial.</li></ul></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Da informação à gestão</div><h2>O sistema não termina no dashboard</h2>
+  <div class="grid4" style="margin-top:.35in;"><div class="card"><span class="badge">ALERTA</span><h3 style="margin-top:12px;">Onde?</h3><p>Onde agir primeiro?</p></div><div class="card"><span class="badge" style="background:#f59e0b">ANÁLISE</span><h3 style="margin-top:12px;">Por quê?</h3><p>O que explica o problema?</p></div><div class="card"><span class="badge" style="background:#a78bfa">AÇÃO</span><h3 style="margin-top:12px;">Quem?</h3><p>Quem fará o quê?</p></div><div class="card"><span class="badge" style="background:#22c55e">RESULTADO</span><h3 style="margin-top:12px;">Funcionou?</h3><p>O indicador respondeu?</p></div></div>
+  <div class="card" style="margin-top:26px;"><p class="quote" style="margin:0;">Dashboard que ninguém usa é apenas decoração tecnológica.</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Modelagem</div><h2>Nem todo problema precisa de IA</h2>
+  <div class="grid3" style="margin-top:.3in;"><div class="card"><h3 style="color:#38bdf8">Regra de negócio</h3><p>Quando o conhecimento é explícito, estável e auditável.</p><p class="small">Ex.: validações, elegibilidade, fluxos.</p></div><div class="card"><h3 style="color:#f59e0b">Estatística / Econometria</h3><p>Quando precisamos inferir, estimar efeitos, quantificar incerteza ou projetar.</p><p class="small">Ex.: avaliação, previsão, indicadores.</p></div><div class="card"><h3 style="color:#22c55e">Machine Learning / IA</h3><p>Quando padrões complexos, escala ou automação justificam maior complexidade.</p><p class="small">Ex.: risco, matching, NLP, anomalias.</p></div></div>
+  <p class="big" style="margin-top:26px; text-align:center;">A melhor técnica é <b>a mais simples capaz de resolver adequadamente o problema</b>.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">IA aplicada</div><h2>Onde a Inteligência Artificial realmente entra?</h2>
+  <div class="grid2"><div class="card"><h3>Problema → técnica</h3><p><b style="color:#38bdf8">Quem tem maior risco?</b> classificação</p><p><b style="color:#38bdf8">Quanto vamos arrecadar?</b> forecasting</p><p><b style="color:#38bdf8">Quais territórios se parecem?</b> clustering</p><p><b style="color:#38bdf8">Esse preço é anormal?</b> detecção de anomalias</p></div><div class="card"><p><b style="color:#f59e0b">É a mesma pessoa/produto?</b> record linkage</p><p><b style="color:#f59e0b">Onde alocar recursos?</b> otimização</p><p><b style="color:#f59e0b">Como consultar documentos?</b> LLM + RAG</p><p class="quote" style="margin-top:20px;">IA não é o sistema. É uma camada do sistema.</p></div></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">O futuro da profissão</div><h2>Se a IA escreve código, qual será o diferencial do engenheiro?</h2>
+  <div class="grid4" style="margin-top:.28in;"><div class="card"><h3>Entender</h3><p>problemas, usuários e contexto.</p></div><div class="card"><h3>Projetar</h3><p>arquiteturas, dados e interfaces.</p></div><div class="card"><h3>Validar</h3><p>modelos, segurança, vieses e resultados.</p></div><div class="card"><h3>Decidir</h3><p>trade-offs, prioridades e métricas.</p></div></div>
+  <div class="card" style="margin-top:28px;"><p class="quote" style="margin:0;">Quanto mais fácil fica produzir código, mais valiosa fica a capacidade de decidir o que deve ser construído.</p></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Fechamento</div><h2>Computação → decisão → impacto</h2>
+  <div class="card" style="margin-top:.38in; max-width:11.5in;"><p class="quote">Aprendam algoritmos. Aprendam arquitetura. Aprendam IA. Mas nunca esqueçam: o valor da computação está na decisão que ela melhora e no impacto que ela torna possível.</p></div>
+  <div class="grid3" style="margin-top:24px;"><div class="card"><h3>Problemas relevantes</h3><p>Comece pelo mundo real, não pela tecnologia.</p></div><div class="card"><h3>Sistemas completos</h3><p>Dados, engenharia, modelo, usuário e operação.</p></div><div class="card"><h3>Impacto mensurável</h3><p>Se possível, feche o ciclo e aprenda com o resultado.</p></div></div>
+  <div style="position:absolute; left:.60in; bottom:.55in;"><p class="big" style="margin:0; font-weight:900;">Dr. Aléssio Tony Almeida</p><p style="margin-top:6px;">alessio@lema.ufpb.br | lema.ufpb.br</p></div>
+</section>
+
+</body>
+</html>
